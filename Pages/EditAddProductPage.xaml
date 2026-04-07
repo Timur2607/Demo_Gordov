@@ -1,0 +1,39 @@
+﻿<Page x:Class="Demo.Pages.EditAddProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Demo.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Добавление\Изменение продукта">
+
+    <StackPanel MinHeight="100" MinWidth="100" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Image Margin="5" Height="70" Width="70">
+            <Image.Source>
+                <Binding Path="ChoiceProduct.ImageP">
+                    <Binding.TargetNullValue>
+                        <BitmapImage UriSource="/products/picture.png"/>
+                    </Binding.TargetNullValue>
+                </Binding>
+            </Image.Source>
+        </Image>
+        <Button Margin="5" Click="Button_Click" Content="Сменить картинку"/>
+        <TextBlock Text="Название"/>
+        <TextBox Margin="5" Text="{Binding ChoiceProduct.Name}"/>
+        <TextBlock Text="Тип продукта"/>
+        <ComboBox Margin="5" ItemsSource="{Binding ListProdType}" 
+                  SelectedItem="{Binding ChoiceProduct.ProductType}" DisplayMemberPath="Name"/>
+        <TextBlock Text="Артикул"/>
+        <TextBox Margin="5" Text="{Binding ChoiceProduct.Article}"/>
+        <TextBlock Text="Цена"/>
+        <TextBox Margin="5" Text="{Binding ChoiceProduct.MinCost}"/>
+        <TextBlock Text="Кол-во человек для производства" TextWrapping="Wrap"/>
+        <TextBox Margin="5" Text="{Binding ChoiceProduct.WorkersRequired}"/>
+        <TextBlock Text="Цех"/>
+        <ComboBox Margin="5" ItemsSource="{Binding ListWorkshop}" 
+                  SelectedItem="{Binding ChoiceProduct.Workshop}" DisplayMemberPath="Number"/>
+        <Button Margin="5" Content="Сохранить" Click="SaveBtn_Click"/>
+
+    </StackPanel>
+</Page>
